@@ -16,12 +16,16 @@ async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
     ]
     reply_markup = InlineKeyboardMarkup(keyboard)
     
-    # Send the welcome message with the button attached
-    await update.message.reply_text(
-        WELCOME_TEXT,
-        reply_markup=reply_markup,
-        disable_web_page_preview=True # Hides the big link preview box, matching your image
-    )
+    # Path to the image in your project folder
+    photo_path = "win88.jpg"
+
+    # Send photo with the welcome text as caption + the button underneath
+    with open(photo_path, "rb") as photo:
+        await update.message.reply_photo(
+            photo=photo,
+            caption=WELCOME_TEXT,
+            reply_markup=reply_markup
+        )
 
 def main():
     app = Application.builder().token(BOT_TOKEN).build()
